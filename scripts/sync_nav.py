@@ -106,7 +106,7 @@ def attr(value: str) -> str:
     return html.escape(value, quote=True)
 
 
-def render(section: str | None, compact: bool, base: str, items=(), current: str | None = None,
+def render(section: str | None, base: str, items=(), current: str | None = None,
            is_home: bool = False, repo_url: str = "") -> str:
     """The global bar, plus the section row when the page belongs to a section."""
     links = []
@@ -116,7 +116,8 @@ def render(section: str | None, compact: bool, base: str, items=(), current: str
             cur = ' aria-current="page"' if is_home else ' aria-current="true"'
         links.append(f'<li><a href="{url}"{cur}>{label}</a></li>')
     links.append(f'<li><a href="{SPEC_URL}">Specification</a></li>')
-    modifiers = " bf-nav--suite" + (" bf-nav--compact" if compact else "")
+    # Always compact (full width), so the bars line up across all five sites.
+    modifiers = " bf-nav--suite bf-nav--compact"
     out = [
         START,
         f'<header class="bf-nav{modifiers}">',
@@ -176,8 +177,7 @@ def sync_site(repos: Path, site: dict) -> int:
             raise SystemExit(f"error: {path}: no bf-nav header found")
         depth = rel.count("/")
         base = "../" * depth
-        compact = "bf-nav--compact" in old.group(0)
-        block = render(site["section"], compact, base, site.get("items", ()), current_of(rel),
+        block = render(site["section"], base, site.get("items", ()), current_of(rel),
                        is_home=(rel == "index.html"), repo_url=repo_url)
         new = text[:old.start()] + block + text[old.end():]
         if site["section"]:
