@@ -1,0 +1,24 @@
+name: Site issue
+description: A problem with the front page, the shared navigation, footer, or notice, or a broken link across the sites.
+title: "[Site] "
+labels: ["site"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: For a broken link, include the link text and where it points.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+    validations:
+      required: false

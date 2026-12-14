@@ -1,5 +1,5 @@
 ---
-title: "FOCUS community resources | Unofficial"
+title: "FOCUS community (unofficial)"
 url: "https://beau-finopsorg.github.io/"
 description: "Unofficial community resources for the FinOps Open Cost and Usage Specification (FOCUS): explainers, tools, gap analyses, and the ecosystem landscape."
 ---
