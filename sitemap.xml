@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://beau-finopsorg.github.io/focus-1-5/</loc></url>
   <url><loc>https://beau-finopsorg.github.io/</loc></url>
   <url><loc>https://beau-finopsorg.github.io/focus-explainers/by-role/focus-by-role.html</loc></url>
   <url><loc>https://beau-finopsorg.github.io/focus-explainers/by-role/focus-for-economics-analytics.html</loc></url>
@@ -123,6 +124,7 @@
   <url><loc>https://beau-finopsorg.github.io/focus-gap-analyses/analyses/OpenAI-FOCUS-Gap-Analysis.html</loc></url>
   <url><loc>https://beau-finopsorg.github.io/focus-gap-analyses/analyses/OracleCloud-FOCUS-Gap-Analysis.html</loc></url>
   <url><loc>https://beau-finopsorg.github.io/focus-gap-analyses/analyses/PerfectScale-FOCUS-Gap-Analysis.html</loc></url>
+  <url><loc>https://beau-finopsorg.github.io/focus-gap-analyses/analyses/Pinecone-FOCUS-Gap-Analysis.html</loc></url>
   <url><loc>https://beau-finopsorg.github.io/focus-gap-analyses/analyses/PlanetScale-FOCUS-Gap-Analysis.html</loc></url>
   <url><loc>https://beau-finopsorg.github.io/focus-gap-analyses/analyses/Postman-FOCUS-Gap-Analysis.html</loc></url>
   <url><loc>https://beau-finopsorg.github.io/focus-gap-analyses/analyses/PrimeIntellect-FOCUS-Gap-Analysis.html</loc></url>

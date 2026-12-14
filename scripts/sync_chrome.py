@@ -228,6 +228,11 @@ def render_footer_tail(repo_url: str, correction: str, disclaimer: str) -> str:
     ])
 
 
+def page_path(rel: str) -> str:
+    """URL path for a page: a directory's index.html is served at the directory."""
+    return rel[:-len("index.html")] if rel == "index.html" or rel.endswith("/index.html") else rel
+
+
 def page_name(title_html: str, site: dict, rel: str) -> str:
     """The page's own name: its local nav label, or the first part of its current title."""
     for _, label, href, single in site.get("items", ()):
@@ -251,9 +256,12 @@ def sync_page(text: str, site: dict, rel: str) -> str:
     m = TITLE_RE.search(text)
     if not m:
         raise SystemExit(f"error: {site['repo']}/{rel}: no <title>")
-    if section is None:
+    if section is None and (is_home or is_404):
         title = "Page not found | " + SITE_NAME if is_404 else SITE_NAME
         og_title = SITE_NAME
+    elif section is None:  # a root-level page such as the FOCUS 1.5 hub
+        og_title = page_name(m.group(1), site, rel)
+        title = f"{og_title} | {SITE_NAME}"
     elif is_home:
         title = og_title = f"{SECTION_LABEL[section]} | {SITE_NAME}"
     else:
@@ -268,7 +276,7 @@ def sync_page(text: str, site: dict, rel: str) -> str:
         d = DESC_RE.search(text)
         if not d:
             raise SystemExit(f"error: {site['repo']}/{rel}: no meta description")
-        url = site["url"] + ("" if is_home else rel)
+        url = site["url"] + page_path(rel)
         head = block("head", render_head(og_title, html.unescape(d.group(1)), url))
         text = text[:d.end()] + head + text[d.end():]
 
@@ -328,7 +336,7 @@ def write_sitemap(repos: Path) -> int:
     for site in SITES:
         for _, rel, text in site_pages(repos, site):
             if rel != "404.html":
-                urls.append(site["url"] + ("" if rel == "index.html" else rel))
+                urls.append(site["url"] + page_path(rel))
     gap = repos / "focus-gap-analyses" / "docs"
     for path in sorted(gap.rglob("*.html")):
         rel = path.relative_to(gap).as_posix()
