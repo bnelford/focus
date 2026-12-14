@@ -132,6 +132,7 @@ SITES = (
         "repo": "focus-ecosystem", "root": "docs", "section": "ecosystem",
         "url": ROOT_URL + "focus-ecosystem/",
         "items": (
+            ("index", "Resource index", "focus-index.html", True),
             ("landscape", "Ecosystem landscape", "focus-landscape.html", True),
             ("readiness", "Readiness landscape", "FOCUS-Readiness-Landscape.html", True),
         ),
