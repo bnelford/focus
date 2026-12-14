@@ -1,0 +1,24 @@
+# FOCUS community resources (unofficial)
+
+> Free, open-source community resources for the FinOps Open Cost and Usage Specification (FOCUS), versions 1.0 through 1.5: explainers, tools, gap analyses, and the ecosystem landscape. An unofficial community project by Beau Nelford, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication; the published specification at https://focus.finops.org is authoritative.
+
+Each site below has its own llms.txt. Home pages and every gap analysis have a Markdown twin (the same URL ending in .md, or index.md for a directory). Every page has a Human | Machine toggle that renders it as Markdown in the browser.
+
+## Sites
+
+- [Explainers llms.txt](https://beau-finopsorg.github.io/focus-explainers/llms.txt): Plain-language guides to FOCUS 1.0 through 1.5: introductions, role guides, and concept pages.
+- [Tools llms.txt](https://beau-finopsorg.github.io/focus-tools/llms.txt): Schema maps, spec compare, the column graph, dataset architecture, reference architectures, and an anomaly lab.
+- [Gap analyses llms.txt](https://beau-finopsorg.github.io/focus-gap-analyses/llms.txt): How data generators' billing exports compare with FOCUS, column by column, with a readiness scorecard. Every report has a Markdown twin.
+- [Ecosystem llms.txt](https://beau-finopsorg.github.io/focus-ecosystem/llms.txt): The FOCUS readiness landscape: who produces, consumes, and supports FOCUS data.
+
+## Home pages
+
+- [Home (Markdown)](https://beau-finopsorg.github.io/index.md): This site's home page as Markdown.
+- [Explainers (Markdown)](https://beau-finopsorg.github.io/focus-explainers/index.md)
+- [Tools (Markdown)](https://beau-finopsorg.github.io/focus-tools/index.md)
+- [Ecosystem (Markdown)](https://beau-finopsorg.github.io/focus-ecosystem/index.md)
+
+## Optional
+
+- [FOCUS specification](https://focus.finops.org): The authoritative, official specification.
+- [Source repositories](https://github.com/beau-finopsorg): HTML sources and issue trackers for every site.
