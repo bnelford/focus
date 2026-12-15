@@ -27,7 +27,6 @@ PAGES = [
     ("compare", "focus-tools/spec-compare/focus-spec-compare.html", 180),
     ("history", "focus-tools/column-history/focus-column-history.html", 200),
     ("graph", "focus-tools/column-graph/focus-column-graph.html", 0),
-    ("datasets", "focus-tools/dataset-architecture/focus-dataset-architecture.html", 0),
     ("refarch", "focus-tools/reference-architectures/focus-reference-architectures.html", 0),
     ("lab-export", "focus-tools/export-lab/focus-export-lab.html", 260),
     ("lab-anomaly", "focus-tools/anomaly-lab/focus-anomaly-lab.html", 200),

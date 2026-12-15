@@ -32,7 +32,6 @@ _Interactive tools: maps, diffs, and graphs built from the published specificati
 - [Spec compare](https://beau-finopsorg.github.io/focus-tools/spec-compare/focus-spec-compare.html): A word-level diff of any section of the specification between two versions.
 - [Column history](https://beau-finopsorg.github.io/focus-tools/column-history/focus-column-history.html): Trace any column from the version that introduced it to today, and see how its definition changed.
 - [Column graph](https://beau-finopsorg.github.io/focus-tools/column-graph/focus-column-graph.html): How columns depend on, require, and derive from one another, as an explorable network.
-- [Dataset architecture](https://beau-finopsorg.github.io/focus-tools/dataset-architecture/focus-dataset-architecture.html): The datasets FOCUS defines in 1.4 and 1.5, and how their columns split across them.
 - [Reference architectures](https://beau-finopsorg.github.io/focus-tools/reference-architectures/focus-reference-architectures.html): Compose a FOCUS data stack from proven patterns, then check the design holds together.
 
 ## Practice on a real-shaped bill

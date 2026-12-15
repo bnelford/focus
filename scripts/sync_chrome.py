@@ -121,7 +121,6 @@ SITES = (
             ("compare", "Spec compare", "spec-compare/focus-spec-compare.html", True),
             ("history", "Column history", "column-history/focus-column-history.html", True),
             ("graph", "Column graph", "column-graph/focus-column-graph.html", True),
-            ("datasets", "Dataset architecture", "dataset-architecture/focus-dataset-architecture.html", True),
             ("architectures", "Reference architectures", "reference-architectures/focus-reference-architectures.html", True),
             ("export", "Export lab", "export-lab/focus-export-lab.html", True),
             ("anomaly", "Anomaly lab", "anomaly-lab/focus-anomaly-lab.html", True),
