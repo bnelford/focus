@@ -119,6 +119,7 @@ SITES = (
         "items": (
             ("maps", "Schema maps", "schema-maps/FOCUS_Schema_Maps.html", True),
             ("compare", "Spec compare", "spec-compare/focus-spec-compare.html", True),
+            ("history", "Column history", "column-history/focus-column-history.html", True),
             ("graph", "Column graph", "column-graph/focus-column-graph.html", True),
             ("datasets", "Dataset architecture", "dataset-architecture/focus-dataset-architecture.html", True),
             ("architectures", "Reference architectures", "reference-architectures/focus-reference-architectures.html", True),
