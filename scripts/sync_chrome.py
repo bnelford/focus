@@ -10,7 +10,7 @@ this repo). For each page of the four hand-built sites it writes:
 
 - the <title>: "Page | Section | FOCUS community (unofficial)"
 - a head block with the canonical URL and Open Graph and Twitter card tags
-- the unofficial notice, ending with a Disclaimer link
+- the unofficial notice, ending with a Disclaimer link (added if a page has none)
 - the global bar and, inside a section, the section row
 - a "FOCUS community" root breadcrumb
 - the footer: the standard statement, license line, and link row, after any
@@ -58,6 +58,8 @@ WORDMARK_SVG = (
     '<rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>'
 )
 
+# Closing sentence for a page that has no notice yet; notice_fix adapts it per site.
+NOTICE_DEFAULT_CLOSING = "If a tool and the specification disagree, the specification is right."
 NOTICE_LEAD = (
     "<b>Unofficial community project.</b> A personal and community project by Beau Nelford, "
     "FOCUS Technical Community Architect, acting in a personal and community capacity. "
@@ -286,6 +288,14 @@ def sync_page(text: str, site: dict, rel: str) -> str:
         text = text[:d.end()] + head + text[d.end():]
 
     # Notice: standard lead, the page's own closing sentence, then the disclaimer link.
+    # A page without one gets one just before the nav, where every other page has it.
+    if not NOTICE_RE.search(text):
+        anchor = MARKER_RE["nav"].search(text) or HEADER_RE.search(text)
+        if not anchor:
+            raise SystemExit(f"error: {site['repo']}/{rel}: no bf-nav header")
+        stub = ('<aside class="bf-notice" role="note" aria-label="Unofficial project notice">'
+                f"Linux Foundation publication. {NOTICE_DEFAULT_CLOSING}</aside>\n")
+        text = text[:anchor.start()] + stub + text[anchor.start():]
     m = NOTICE_RE.search(text)
     if m:
         inner = re.sub(r"\s*<a [^>]*>Disclaimer</a>\s*$", "", m.group(2).strip())
@@ -332,7 +342,9 @@ def site_pages(repos: Path, site: dict):
         if site["section"] and path.name == "404.html" and path.parent == site_root:
             continue  # a copy of the root 404 page; see copy_404()
         text = path.read_text(encoding="utf-8")
-        if "bf-nav" in text:  # skip data files and fragments, such as the bundled spec in focus-tools
+        # Skip data files and fragments, such as the bundled spec in focus-tools. A new page may
+        # have only the empty nav markers, so those count too.
+        if "bf-nav" in text or "<!-- suite-nav:" in text:
             yield path, path.relative_to(site_root).as_posix(), text
 
 
