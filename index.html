@@ -25,6 +25,46 @@
 <script src="design/bf.js" defer></script>
 <script src="assets/agent-toggle.js?v=1" defer></script>
 <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version">
+<style>
+.pv-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.pv-head h2 { margin: .25rem 0 .4rem; text-wrap: balance; }
+.pv-head p { margin: 0; max-width: 62ch; }
+.pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.pv { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 12px 18px; border-radius: var(--bf-r); background: var(--bf-card); color: var(--bf-fg); box-shadow: inset 0 0 0 1px var(--bf-line); text-decoration: none; transition: transform .2s var(--bf-ease), box-shadow .2s var(--bf-ease); }
+a.pv:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--bf-fg-2), 0 18px 40px -24px rgba(0,0,0,.4); text-decoration: none; }
+.pv b { padding: 0 6px; font-size: 1.0625rem; letter-spacing: -.02em; }
+.pv > span:last-child { padding: 0 6px; color: var(--bf-fg-2); font-size: .875rem; }
+.pv__img { display: block; margin-bottom: 8px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--bf-r) - 4px); box-shadow: 0 0 0 1px var(--bf-line); background: #fff; }
+.pv__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s var(--bf-ease); }
+a.pv:hover .pv__img img, a.pv__img:hover img { transform: scale(1.03); }
+.pv__tag { padding: 0 6px; font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bf-fg-2); }
+.pv-tasks { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.pv-hero { padding-top: calc(var(--bf-section) * .42); padding-bottom: calc(var(--bf-section) * .38); }
+.pv-show { padding-top: calc(var(--bf-section) * .38); }
+.hero-tasks { margin-top: 28px; }
+.hero-tasks h2 { margin: 0 0 12px; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bf-fg-2); }
+.hero-tasks ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero-tasks a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--bf-card); color: var(--bf-fg); box-shadow: inset 0 0 0 1px var(--bf-line); font-size: .9375rem; font-weight: 500; text-decoration: none; transition: box-shadow .2s var(--bf-ease); }
+.hero-tasks a:hover { box-shadow: inset 0 0 0 1px var(--bf-fg-2); text-decoration: none; }
+.pv-tabs button { min-height: 40px; padding: 0 16px; font-size: .9375rem; }
+.pv-count { margin-left: 4px; color: var(--bf-fg-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pv-panel + .pv-panel { margin-top: 40px; }
+.pv-panel__title { margin: 0 0 4px; }
+.pv-panel__lede { margin: 0 0 20px; max-width: 72ch; }
+.bf-js .pv-tabs-on .pv-panel + .pv-panel { margin-top: 0; }
+.bf-js .pv-tabs-on .pv-panel__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pv-tabs { display: none; }
+.bf-js .pv-tabs-on .pv-tabs { display: inline-flex; }
+.pv-grid--areas { margin-top: 28px; }
+.pv-area { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pv-area h3 { margin: 0; font-size: 1.25rem; }
+.pv-area h3 a { color: inherit; }
+.pv-area p { margin: 0; color: var(--bf-fg-2); }
+.pv-area .pv-area__stat { margin-top: 8px; font-size: .875rem; }
+.pv-area__stat b { color: var(--bf-fg); font-size: 1.5rem; letter-spacing: -.03em; margin-right: 4px; }
+.pv-links { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; font-size: .9375rem; }
+@media (prefers-reduced-motion: reduce) { .pv, .pv__img img { transition: none; } a.pv:hover, a.pv:hover .pv__img img, a.pv__img:hover img { transform: none; } }
+</style>
 </head>
 <body>
 <a class="bf-skip" href="#main">Skip to content</a>
@@ -42,30 +82,103 @@
 </header>
 <!-- /suite-nav -->
 <main id="main">
-  <section class="bf-dark bf-section--tight" aria-labelledby="hero-title">
+  <section class="bf-dark bf-section--tight pv-hero" aria-labelledby="hero-title">
     <div class="bf-wrap">
       <span class="bf-eyebrow">Unofficial FOCUS resources</span>
       <h1 id="hero-title">Learn, check, and compare FOCUS data</h1>
       <p class="bf-lede">Free, open-source community resources for the FinOps Open Cost and Usage Specification, now covering 1.5, ratified on December 3, 2026.</p>
-      <ul class="bf-cards" style="margin-top:40px">
-        <li><a class="bf-card" href="focus-explainers/"><b>Explainers</b><span>Plain-language guides to FOCUS 1.0 through 1.5: introductions, role guides, and concept pages.</span></a></li>
-        <li><a class="bf-card" href="focus-tools/"><b>Tools</b><span>Schema maps, spec compare, the column graph, dataset architecture, and reference architectures.</span></a></li>
-        <li><a class="bf-card" href="focus-gap-analyses/"><b>Gap analyses</b><span>How data generators’ billing exports compare with FOCUS, column by column.</span></a></li>
-        <li><a class="bf-card" href="focus-ecosystem/"><b>Ecosystem</b><span>The FOCUS readiness landscape: who produces, consumes, and supports FOCUS data.</span></a></li>
-      </ul>
+      <nav class="hero-tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Start from what you need</h2>
+        <ul>
+          <li><a href="focus-explainers/intro/focus-start-here.html">New to FOCUS</a></li>
+          <li><a href="focus-1-5/">What changed in 1.5</a></li>
+          <li><a href="focus-gap-analyses/">Checking a provider</a></li>
+          <li><a href="focus-tools/spec-compare/focus-spec-compare.html">Comparing versions</a></li>
+          <li><a href="focus-tools/reference-architectures/focus-reference-architectures.html">Building a data stack</a></li>
+          <li><a href="focus-explainers/intro/focus-first-query.html">Running a first query</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 
-  <section class="bf-light bf-section--tight" aria-labelledby="tasks-title">
+  <section class="bf-alt bf-section--tight pv-show" aria-labelledby="show-title">
     <div class="bf-wrap">
-      <h2 id="tasks-title">Start from what you need</h2>
-      <ul class="bf-cards" style="margin-top:32px">
-        <li><a class="bf-card" href="focus-explainers/intro/focus-start-here.html"><b>New to FOCUS</b><span>Pick the door that fits you, practitioner, vendor, or leader, and get the next three steps.</span></a></li>
-        <li><a class="bf-card" href="focus-1-5/"><b>What changed in 1.5</b><span>The 1.5 explainers, schema map, and version diff in one place.</span></a></li>
-        <li><a class="bf-card" href="focus-gap-analyses/"><b>Checking a provider</b><span>Readiness ratings and column-by-column reports on data generators' billing exports.</span></a></li>
-        <li><a class="bf-card" href="focus-tools/spec-compare/focus-spec-compare.html"><b>Comparing versions</b><span>A word-level diff of any section of the specification between two versions.</span></a></li>
-        <li><a class="bf-card" href="focus-tools/reference-architectures/focus-reference-architectures.html"><b>Building a data stack</b><span>Compose a FOCUS data stack from proven patterns, then check the design holds together.</span></a></li>
-        <li><a class="bf-card" href="focus-explainers/intro/focus-first-query.html"><b>Running a first query</b><span>Run a real FOCUS query in the Sandbox and understand the answer, no setup required.</span></a></li>
+      <div class="pv-head">
+        <div>
+          <span class="bf-eyebrow">Try it in your browser</span>
+          <h2 id="show-title">Interactive tools and hands-on labs</h2>
+        </div>
+        <div class="bf-seg pv-tabs" role="tablist" aria-label="Show tools or labs">
+          <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="true">Tools <span class="pv-count">6</span></button>
+          <button type="button" role="tab" id="tab-labs" aria-controls="panel-labs" aria-selected="false" tabindex="-1">Labs <span class="pv-count">6</span></button>
+        </div>
+      </div>
+      <div class="pv-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools">
+        <h3 class="pv-panel__title">Tools</h3>
+        <p class="pv-panel__lede bf-muted">Maps, diffs, and graphs built from the published specification, 1.0 through 1.5. <a class="bf-link" href="focus-tools/">All tools</a></p>
+      <ul class="pv-grid">
+        <li><a class="pv" href="focus-tools/schema-maps/FOCUS_Schema_Maps.html"><span class="pv__img"><img src="assets/previews/maps.webp" width="800" height="500" loading="lazy" alt="The FOCUS 1.0 schema map with its column categories."></span><span class="pv__tag">Tool</span><b>Schema maps</b><span>Every dataset, category, and column for each version on one sheet, with print-ready PDFs.</span></a></li>
+        <li><a class="pv" href="focus-tools/spec-compare/focus-spec-compare.html"><span class="pv__img"><img src="assets/previews/compare.webp" width="800" height="500" loading="lazy" alt="Spec compare showing Billed Cost between 1.4 and 1.5."></span><span class="pv__tag">Tool</span><b>Spec compare</b><span>A word-level diff of any section of the specification between two versions.</span></a></li>
+        <li><a class="pv" href="focus-tools/column-history/focus-column-history.html"><span class="pv__img"><img src="assets/previews/history.webp" width="800" height="500" loading="lazy" alt="The column history table marking each column's changes from 1.0 to 1.5."></span><span class="pv__tag">Tool</span><b>Column history</b><span>Trace any column from the version that introduced it to today, and see how its definition changed.</span></a></li>
+        <li><a class="pv" href="focus-tools/column-graph/focus-column-graph.html"><span class="pv__img"><img src="assets/previews/graph.webp" width="800" height="500" loading="lazy" alt="The column graph: a network of FOCUS columns linked by their relationships."></span><span class="pv__tag">Tool</span><b>Column graph</b><span>How columns depend on, require, and derive from one another, as an explorable network.</span></a></li>
+        <li><a class="pv" href="focus-tools/dataset-architecture/focus-dataset-architecture.html"><span class="pv__img"><img src="assets/previews/datasets.webp" width="800" height="500" loading="lazy" alt="Dataset architecture comparing the 1.4 and 1.5 datasets."></span><span class="pv__tag">Tool</span><b>Dataset architecture</b><span>The datasets FOCUS defines in 1.4 and 1.5, and how their columns split across them.</span></a></li>
+        <li><a class="pv" href="focus-tools/reference-architectures/focus-reference-architectures.html"><span class="pv__img"><img src="assets/previews/refarch.webp" width="800" height="500" loading="lazy" alt="The reference architecture builder with the FOCUS value chain."></span><span class="pv__tag">Tool</span><b>Reference architectures</b><span>Compose a FOCUS data stack from proven patterns, then check the design holds together.</span></a></li>
+      </ul>
+      </div>
+      <div class="pv-panel" id="panel-labs" role="tabpanel" aria-labelledby="tab-labs">
+        <h3 class="pv-panel__title">Labs</h3>
+        <p class="pv-panel__lede bf-muted">Six labs on one synthetic Contoso Cloud month, with nothing to install. Two use live SQL; four need none. <a class="bf-link" href="focus-explainers/intro/focus-30-day-path.html">Follow the 30-day path</a></p>
+      <ul class="pv-grid">
+        <li><a class="pv" href="focus-tools/export-lab/focus-export-lab.html"><span class="pv__img"><img src="assets/previews/lab-export.webp" width="800" height="500" loading="lazy" alt="The export lab's delivery choices: console CSV, scheduled Parquet, API, or a data share."></span><span class="pv__tag">Lab · SQL</span><b>Export lab</b><span>Pick a provider export, open it, load it into a database, and query it. Then add a second provider.</span></a></li>
+        <li><a class="pv" href="focus-tools/anomaly-lab/focus-anomaly-lab.html"><span class="pv__img"><img src="assets/previews/lab-anomaly.webp" width="800" height="500" loading="lazy" alt="The anomaly lab's SQL console beside a scenario and its questions."></span><span class="pv__tag">Lab · SQL</span><b>Anomaly lab</b><span>Query a synthetic FOCUS dataset with live SQL and explain the anomalies planted in it.</span></a></li>
+        <li><a class="pv" href="focus-tools/allocation-lab/focus-allocation-lab.html"><span class="pv__img"><img src="assets/previews/lab-allocation.webp" width="800" height="500" loading="lazy" alt="The allocation lab's spend by team tag, with the untagged row highlighted."></span><span class="pv__tag">Lab · No SQL</span><b>Allocation lab</b><span>Split a month of shared cloud spend across teams, decide what to do with untagged cost, and defend it.</span></a></li>
+        <li><a class="pv" href="focus-tools/commitment-lab/focus-commitment-lab.html"><span class="pv__img"><img src="assets/previews/lab-commitment.webp" width="800" height="500" loading="lazy" alt="The commitment lab's daily cost chart, jumping when the reservation lapsed."></span><span class="pv__tag">Lab · No SQL</span><b>Commitment lab</b><span>A reservation lapses and costs double. Find out why, then size the renewal.</span></a></li>
+        <li><a class="pv" href="focus-tools/reconciliation-lab/focus-reconciliation-lab.html"><span class="pv__img"><img src="assets/previews/lab-reconciliation.webp" width="800" height="500" loading="lazy" alt="The reconciliation lab: dashboard total, invoice total, and the gap to explain."></span><span class="pv__tag">Lab · No SQL</span><b>Reconciliation lab</b><span>The dashboard and the invoice disagree. Explain the gap, line by line, until it reaches zero.</span></a></li>
+        <li><a class="pv" href="focus-tools/semantic-lab/focus-semantic-lab.html"><span class="pv__img"><img src="assets/previews/lab-semantic.webp" width="800" height="500" loading="lazy" alt="The semantic layer lab: a finance dashboard, an engineering dashboard, and an AI agent disagreeing."></span><span class="pv__tag">Lab · No SQL</span><b>Semantic layer lab</b><span>Three tools give three answers to one question. Define the KPI once and watch them agree.</span></a></li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bf-dark bf-section--tight" aria-labelledby="read-title">
+    <div class="bf-wrap">
+      <span class="bf-eyebrow">Read, check, and map</span>
+      <h2 id="read-title">Explain it, check it, find who supports it</h2>
+      <ul class="pv-grid pv-grid--areas">
+        <li class="pv-area">
+          <a class="pv__img" href="focus-explainers/" tabindex="-1" aria-hidden="true"><img src="assets/previews/path30.webp" width="800" height="500" loading="lazy" alt=""></a>
+          <p class="pv-area__stat"><b>48</b> explainers</p>
+          <h3><a href="focus-explainers/">Explainers</a></h3>
+          <p>Plain-language guides to FOCUS 1.0 through 1.5, for every role.</p>
+          <ul class="pv-links">
+            <li><a href="focus-explainers/intro/focus-start-here.html">Start here</a></li>
+            <li><a href="focus-explainers/intro/focus-30-day-path.html">From zero to FOCUS in 30 days</a></li>
+            <li><a href="focus-explainers/by-role/focus-by-role.html">FOCUS by role</a></li>
+            <li><a href="focus-explainers/intro/focus-glossary.html">Glossary</a></li>
+          </ul>
+        </li>
+        <li class="pv-area">
+          <a class="pv__img" href="focus-gap-analyses/" tabindex="-1" aria-hidden="true"><img src="assets/previews/gap-report.webp" width="800" height="500" loading="lazy" alt=""></a>
+          <p class="pv-area__stat"><b>99</b> data generators analyzed</p>
+          <h3><a href="focus-gap-analyses/">Gap analyses</a></h3>
+          <p>How each provider's billing export compares with FOCUS, column by column.</p>
+          <ul class="pv-links">
+            <li><a href="focus-gap-analyses/">Readiness scorecard</a></li>
+            <li><a href="focus-gap-analyses/by-company.html">Reports by company</a></li>
+            <li><a href="focus-gap-analyses/analyses/AWS-FOCUS-Gap-Analysis.html">Sample report: AWS</a></li>
+          </ul>
+        </li>
+        <li class="pv-area">
+          <a class="pv__img" href="focus-ecosystem/" tabindex="-1" aria-hidden="true"><img src="assets/previews/landscape.webp" width="800" height="500" loading="lazy" alt=""></a>
+          <p class="pv-area__stat"><b>3</b> views of the ecosystem</p>
+          <h3><a href="focus-ecosystem/">Ecosystem</a></h3>
+          <p>Who produces, consumes, and supports FOCUS data, and where to read more.</p>
+          <ul class="pv-links">
+            <li><a href="focus-ecosystem/focus-landscape.html">Ecosystem landscape</a></li>
+            <li><a href="focus-ecosystem/FOCUS-Readiness-Landscape.html">Readiness landscape</a></li>
+            <li><a href="focus-ecosystem/focus-index.html">Resource index</a></li>
+          </ul>
+        </li>
       </ul>
     </div>
   </section>
@@ -85,5 +198,30 @@
 <!-- /suite-footer -->
   </div>
 </footer>
+<script>
+(function () {
+  var list = document.querySelector('.pv-tabs');
+  if (!list) return;
+  var wrap = list.closest('.bf-wrap'), tabs = [].slice.call(list.querySelectorAll('[role="tab"]'));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  wrap.classList.add('pv-tabs-on');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(location.hash === '#labs' ? tabs[1] : tabs[0]);
+})();
+</script>
 </body>
 </html>
