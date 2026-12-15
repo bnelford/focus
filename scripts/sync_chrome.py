@@ -127,6 +127,7 @@ SITES = (
             ("allocation", "Allocation lab", "allocation-lab/focus-allocation-lab.html", True),
             ("commitment", "Commitment lab", "commitment-lab/focus-commitment-lab.html", True),
             ("reconciliation", "Reconciliation lab", "reconciliation-lab/focus-reconciliation-lab.html", True),
+            ("semantic", "Semantic layer lab", "semantic-lab/focus-semantic-lab.html", True),
         ),
         "correction": GITHUB + "focus-tools/issues/new/choose",
     },
