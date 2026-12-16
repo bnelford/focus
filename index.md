@@ -11,7 +11,7 @@ _Unofficial FOCUS resources._
 Free, open-source community resources for the FinOps Open Cost and Usage Specification, now covering 1.5, ratified on December 3, 2026.
 
 - [Explainers](https://beau-finopsorg.github.io/focus-explainers/): Plain-language guides to FOCUS 1.0 through 1.5: introductions, role guides, and concept pages.
-- [Tools](https://beau-finopsorg.github.io/focus-tools/): Schema maps, spec compare, column history, the column graph, and seven hands-on labs.
+- [Tools](https://beau-finopsorg.github.io/focus-tools/): Schema maps, spec compare, column history, the column graph, and nine hands-on labs.
 - [Gap analyses](https://beau-finopsorg.github.io/focus-gap-analyses/): How data generators' billing exports compare with FOCUS, column by column.
 - [Ecosystem](https://beau-finopsorg.github.io/focus-ecosystem/): The FOCUS readiness landscape: who produces, consumes, and supports FOCUS data.
 
@@ -36,13 +36,15 @@ _Interactive tools: maps, diffs, and graphs built from the published specificati
 
 ## Practice on a real-shaped bill
 
-_Seven labs on one synthetic June. They run in your browser with nothing to install. Two use live SQL; five need none._
+_Nine labs on one synthetic June. They run in your browser with nothing to install. Two use live SQL; seven need none._
 
 - [Export lab](https://beau-finopsorg.github.io/focus-tools/export-lab/focus-export-lab.html) (SQL): Pick a provider export, open it, load it into a database, and query it. Then add a second provider.
 - [Pipeline lab](https://beau-finopsorg.github.io/focus-tools/pipeline-lab/focus-pipeline-lab.html): Four files arrive for one month. Land, validate, conform, and restate them until the numbers tie out.
 - [Anomaly lab](https://beau-finopsorg.github.io/focus-tools/anomaly-lab/focus-anomaly-lab.html) (SQL): Query a synthetic FOCUS dataset with live SQL and explain the anomalies planted in it.
 - [Allocation lab](https://beau-finopsorg.github.io/focus-tools/allocation-lab/focus-allocation-lab.html): Split a month of shared cloud spend across teams, decide what to do with untagged cost, and defend it.
+- [Unit economics lab](https://beau-finopsorg.github.io/focus-tools/unit-economics-lab/focus-unit-economics-lab.html): Turn the month into cost per million tokens, per request, and per customer, and decide what belongs in each.
 - [Commitment lab](https://beau-finopsorg.github.io/focus-tools/commitment-lab/focus-commitment-lab.html): A reservation lapses and costs double. Find out why, then size the renewal.
+- [Forecasting lab](https://beau-finopsorg.github.io/focus-tools/forecast-lab/focus-forecast-lab.html): Forecast June from June 20, see what the data could not know, and explain the variance to budget.
 - [Reconciliation lab](https://beau-finopsorg.github.io/focus-tools/reconciliation-lab/focus-reconciliation-lab.html): The dashboard and the invoice disagree. Explain the gap, line by line, until it reaches zero.
 - [Semantic layer lab](https://beau-finopsorg.github.io/focus-tools/semantic-lab/focus-semantic-lab.html): Three tools give three answers to one question. Define the KPI once and watch them agree.
 

@@ -32,7 +32,9 @@ PAGES = [
     ("lab-pipeline", "focus-tools/pipeline-lab/focus-pipeline-lab.html", 330),
     ("lab-anomaly", "focus-tools/anomaly-lab/focus-anomaly-lab.html", 200),
     ("lab-allocation", "focus-tools/allocation-lab/focus-allocation-lab.html", 260),
+    ("lab-unit-economics", "focus-tools/unit-economics-lab/focus-unit-economics-lab.html", 300),
     ("lab-commitment", "focus-tools/commitment-lab/focus-commitment-lab.html", 260),
+    ("lab-forecast", "focus-tools/forecast-lab/focus-forecast-lab.html", 260),
     ("lab-reconciliation", "focus-tools/reconciliation-lab/focus-reconciliation-lab.html", 250),
     ("lab-semantic", "focus-tools/semantic-lab/focus-semantic-lab.html", 260),
     ("explainers", "focus-explainers/", 0),
@@ -50,7 +52,8 @@ PAGES = [
 def build(slug, path, offset, tmp):
     png = os.path.join(tmp, slug + ".png")
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                    "--force-color-profile=srgb", f"--window-size={WIDTH},{HEADER + offset + HEIGHT + TOGGLE}",
+                    "--force-color-profile=srgb", "--blink-settings=preferredColorScheme=1",  # light, whatever the OS uses
+                    f"--window-size={WIDTH},{HEADER + offset + HEIGHT + TOGGLE}",
                     "--virtual-time-budget=8000", f"--screenshot={png}", BASE + path],
                    check=True, capture_output=True)
     subprocess.run(["cwebp", "-quiet", "-q", "80", "-crop", "0", str(HEADER + offset), str(WIDTH), str(HEIGHT),

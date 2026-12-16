@@ -7,7 +7,7 @@ Each site below has its own llms.txt. Home pages and every gap analysis have a M
 ## Sites
 
 - [Explainers llms.txt](https://beau-finopsorg.github.io/focus-explainers/llms.txt): Plain-language guides to FOCUS 1.0 through 1.5: introductions, role guides, and concept pages.
-- [Tools llms.txt](https://beau-finopsorg.github.io/focus-tools/llms.txt): Schema maps, spec compare, column history, the column graph, reference architectures, and seven hands-on labs (export, pipeline, anomaly, allocation, commitment, reconciliation, and semantic layer).
+- [Tools llms.txt](https://beau-finopsorg.github.io/focus-tools/llms.txt): Schema maps, spec compare, column history, the column graph, reference architectures, and nine hands-on labs (export, pipeline, anomaly, allocation, unit economics, commitment, forecasting, reconciliation, and semantic layer).
 - [Gap analyses llms.txt](https://beau-finopsorg.github.io/focus-gap-analyses/llms.txt): How data generators' billing exports compare with FOCUS, column by column, with a readiness scorecard. Every report has a Markdown twin.
 - [Ecosystem llms.txt](https://beau-finopsorg.github.io/focus-ecosystem/llms.txt): The FOCUS readiness landscape: who produces, consumes, and supports FOCUS data.
 

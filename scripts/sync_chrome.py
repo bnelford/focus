@@ -122,13 +122,17 @@ SITES = (
             ("history", "Column history", "column-history/focus-column-history.html", True),
             ("graph", "Column graph", "column-graph/focus-column-graph.html", True),
             ("architectures", "Reference architectures", "reference-architectures/focus-reference-architectures.html", True),
-            ("export", "Export lab", "export-lab/focus-export-lab.html", True),
-            ("pipeline", "Pipeline lab", "pipeline-lab/focus-pipeline-lab.html", True),
-            ("anomaly", "Anomaly lab", "anomaly-lab/focus-anomaly-lab.html", True),
-            ("allocation", "Allocation lab", "allocation-lab/focus-allocation-lab.html", True),
-            ("commitment", "Commitment lab", "commitment-lab/focus-commitment-lab.html", True),
-            ("reconciliation", "Reconciliation lab", "reconciliation-lab/focus-reconciliation-lab.html", True),
-            ("semantic", "Semantic layer lab", "semantic-lab/focus-semantic-lab.html", True),
+            ("labs", "FOCUS Labs", (
+                ("export", "Export lab", "export-lab/focus-export-lab.html", True),
+                ("pipeline", "Pipeline lab", "pipeline-lab/focus-pipeline-lab.html", True),
+                ("anomaly", "Anomaly lab", "anomaly-lab/focus-anomaly-lab.html", True),
+                ("allocation", "Allocation lab", "allocation-lab/focus-allocation-lab.html", True),
+                ("unit-economics", "Unit economics lab", "unit-economics-lab/focus-unit-economics-lab.html", True),
+                ("commitment", "Commitment lab", "commitment-lab/focus-commitment-lab.html", True),
+                ("forecast", "Forecasting lab", "forecast-lab/focus-forecast-lab.html", True),
+                ("reconciliation", "Reconciliation lab", "reconciliation-lab/focus-reconciliation-lab.html", True),
+                ("semantic", "Semantic layer lab", "semantic-lab/focus-semantic-lab.html", True),
+            ), True),
         ),
         "correction": GITHUB + "focus-tools/issues/new/choose",
     },
@@ -156,6 +160,15 @@ STRAY_META_RE = re.compile(
     r'[ \t]*<(?:meta (?:property="og:|name="twitter:)[^>]*|link rel="canonical"[^>]*)>\n?')
 CRUMBS_RE = re.compile(r'(<nav class="bf-crumbs"[^>]*>\s*<ol>)(\s*)(<li>.*?</li>)', re.S)
 ROOT_CRUMB = f'<li><a href="{ROOT_URL}">FOCUS community</a></li>'
+
+
+def flat_items(items):
+    """Items with any dropdown group (third field a tuple) expanded into its entries."""
+    for item in items:
+        if isinstance(item[2], tuple):
+            yield from item[2]
+        else:
+            yield item
 
 
 def attr(value: str) -> str:
@@ -189,8 +202,20 @@ def render_nav(section: str | None, base: str, items=(), current: str | None = N
     ]
     if section:
         label = SECTION_LABEL[section]
-        sub = []
+        sub, menus = [], []
         for key, text, href, single in items:
+            if isinstance(href, tuple):
+                # A dropdown group. It sits outside the scrolling list so its panel is not clipped.
+                inner, open_cur = [], ""
+                for k, t, h, one in href:
+                    c = ""
+                    if k == current:
+                        c = ' aria-current="page"' if one else ' aria-current="true"'
+                        open_cur = ' aria-current="true"'
+                    inner.append(f'<li><a href="{attr(base + h)}"{c}>{t}</a></li>')
+                menus.append(f'    <details class="bf-subnav__menu"><summary{open_cur}>{text}</summary>'
+                             '<ul class="bf-subnav__panel">' + "".join(inner) + "</ul></details>")
+                continue
             cur = ""
             if key == current:
                 cur = ' aria-current="page"' if single else ' aria-current="true"'
@@ -201,6 +226,7 @@ def render_nav(section: str | None, base: str, items=(), current: str | None = N
             '  <div class="bf-wrap bf-subnav__in">',
             f'    <a class="bf-subnav__label" href="{attr(base or "./")}"{home_cur}>{label}</a>',
             '    <ul class="bf-subnav__links">' + "".join(sub) + "</ul>",
+            *menus,
             f'    <div class="bf-subnav__aside"><a href="{repo_url}">GitHub</a></div>',
             "  </div>",
             "</nav>",
@@ -244,7 +270,7 @@ def page_path(rel: str) -> str:
 
 def page_name(title_html: str, site: dict, rel: str) -> str:
     """The page's own name: its local nav label, or the first part of its current title."""
-    for _, label, href, single in site.get("items", ()):
+    for _, label, href, single in flat_items(site.get("items", ())):
         if single and href == rel:
             return label
     name = re.split(r"\s+[|—]\s+", title_html.strip())[0]
@@ -312,7 +338,7 @@ def sync_page(text: str, site: dict, rel: str) -> str:
     if not old:
         raise SystemExit(f"error: {site['repo']}/{rel}: no bf-nav header")
     current_of = site.get("current") or (
-        lambda r: next((k for k, _, href, _ in site.get("items", ()) if href == r), None))
+        lambda r: next((k for k, _, href, _ in flat_items(site.get("items", ())) if href == r), None))
     nav = render_nav(section, base, site.get("items", ()), current_of(rel), is_home, repo_url)
     text = text[:old.start()] + block("nav", nav) + text[old.end():].lstrip("\n")
 
