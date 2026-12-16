@@ -123,6 +123,7 @@ SITES = (
             ("graph", "Column graph", "column-graph/focus-column-graph.html", True),
             ("architectures", "Reference architectures", "reference-architectures/focus-reference-architectures.html", True),
             ("export", "Export lab", "export-lab/focus-export-lab.html", True),
+            ("pipeline", "Pipeline lab", "pipeline-lab/focus-pipeline-lab.html", True),
             ("anomaly", "Anomaly lab", "anomaly-lab/focus-anomaly-lab.html", True),
             ("allocation", "Allocation lab", "allocation-lab/focus-allocation-lab.html", True),
             ("commitment", "Commitment lab", "commitment-lab/focus-commitment-lab.html", True),

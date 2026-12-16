@@ -29,6 +29,7 @@ PAGES = [
     ("graph", "focus-tools/column-graph/focus-column-graph.html", 0),
     ("refarch", "focus-tools/reference-architectures/focus-reference-architectures.html", 0),
     ("lab-export", "focus-tools/export-lab/focus-export-lab.html", 260),
+    ("lab-pipeline", "focus-tools/pipeline-lab/focus-pipeline-lab.html", 330),
     ("lab-anomaly", "focus-tools/anomaly-lab/focus-anomaly-lab.html", 200),
     ("lab-allocation", "focus-tools/allocation-lab/focus-allocation-lab.html", 260),
     ("lab-commitment", "focus-tools/commitment-lab/focus-commitment-lab.html", 260),
