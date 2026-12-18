@@ -1,11 +1,11 @@
-/* bf.css: beau-finopsorg design system, v1.3.
-   Tokens, layout, components, and motion hooks for public beau-finopsorg pages.
+/* bf.css: bf design system, v1.3.
+   Tokens, layout, components, and motion hooks for public FOCUS community pages.
    v1.1 adds the doc layer (reading pages) and the tool layer (dense interactive pages).
    v1.2 adds the suite nav: sections of one site in the nav, the section's pages in .bf-subnav.
    v1.3 adds dark mode: light sections follow prefers-color-scheme; <html data-bf-theme="light|dark"> overrides it.
    It also adds .bf-subnav__menu, a dropdown that groups related pages in the section row.
    Pair with bf.js for parallax, pinning, panning, and reveals.
-   Source: github.com/beau-finopsorg/bf-design-system. Docs: README.md there. MIT license. */
+   Source: github.com/bnelford/bf-design-system. Docs: README.md there. MIT license. */
 
 /* ------------------------------------------------------------------ tokens */
 :root {

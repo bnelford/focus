@@ -1,6 +1,6 @@
 # Disclaimer
 
-The FOCUS community sites at https://beau-finopsorg.github.io/ (explainers, tools, gap analyses, and the ecosystem landscape) are a personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity.
+The FOCUS community sites at https://bnelford.github.io/focus/ (explainers, tools, gap analyses, and the ecosystem landscape) are a personal and community project by Beau Nelford.
 
 - They are not official FOCUS, FinOps Foundation, or Linux Foundation publications. They do not state a project position, and they do not certify or endorse anything.
 - The FinOps Open Cost and Usage Specification (FOCUS) is published at https://focus.finops.org. If anything here and the specification disagree, the specification is right.

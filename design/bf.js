@@ -1,4 +1,4 @@
-/* bf.js: beau-finopsorg design system motion and doc helpers, v1.2. No dependencies.
+/* bf.js: bf design system motion and doc helpers, v1.2. No dependencies.
    Load with <script src="bf.js" defer></script>. Every effect is opt-in by
    attribute and leaves a still, readable page under reduced motion or no JS.
 

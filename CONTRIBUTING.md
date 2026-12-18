@@ -4,8 +4,8 @@ This repo holds the front page of the FOCUS community sites, the shared navigati
 
 ## Where to report
 
-- A problem with a section's content goes to that section's repo: [focus-explainers](https://github.com/beau-finopsorg/focus-explainers), [focus-tools](https://github.com/beau-finopsorg/focus-tools), [focus-gap-analyses](https://github.com/beau-finopsorg/focus-gap-analyses), or [focus-ecosystem](https://github.com/beau-finopsorg/focus-ecosystem).
-- A problem with the front page, the shared navigation, footer, or notice, or a broken link across sites: open a [site issue](https://github.com/beau-finopsorg/beau-finopsorg.github.io/issues/new?template=site-issue.yml) here.
+- A problem with a section's content goes to that section's repo: [focus-explainers](https://github.com/bnelford/focus-explainers), [focus-tools](https://github.com/bnelford/focus-tools), [focus-gap-analyses](https://github.com/bnelford/focus-gap-analyses), or [focus-ecosystem](https://github.com/bnelford/focus-ecosystem).
+- A problem with the front page, the shared navigation, footer, or notice, or a broken link across sites: open a [site issue](https://github.com/bnelford/focus/issues/new?template=site-issue.yml) here.
 
 ## Pull requests
 
