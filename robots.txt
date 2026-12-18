@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://beau-finopsorg.github.io/sitemap.xml
+Sitemap: https://bnelford.github.io/focus/sitemap.xml

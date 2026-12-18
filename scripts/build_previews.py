@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tempfile
 
-BASE = "https://beau-finopsorg.github.io/"
+BASE = "https://bnelford.github.io/"
 CHROME = os.environ.get(
     "CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "previews")
@@ -46,7 +46,7 @@ PAGES = [
     ("landscape", "focus-ecosystem/focus-landscape.html", 0),
     ("readiness", "focus-ecosystem/FOCUS-Readiness-Landscape.html", 0),
     ("resindex", "focus-ecosystem/focus-index.html", 0),
-    ("v15", "focus-1-5/", 0),
+    ("v15", "focus/focus-1-5/", 0),
 ]
 
 

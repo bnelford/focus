@@ -18,7 +18,7 @@ Usage:
         is not CDN-cached, so a change is visible as soon as it merges; set
         GITHUB_TOKEN to avoid the anonymous rate limit.
 
-Source: beau-finopsorg.github.io/scripts/check_site.py. Each site repo keeps a
+Source: focus/scripts/check_site.py. Each site repo keeps a
 copy in .github/scripts/, and its "shared" check keeps that copy current.
 """
 from __future__ import annotations
