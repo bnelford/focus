@@ -26,6 +26,7 @@ PAGES = [
     ("maps", "focus-tools/schema-maps/FOCUS_Schema_Maps.html", 0),
     ("compare", "focus-tools/spec-compare/focus-spec-compare.html", 180),
     ("history", "focus-tools/column-history/focus-column-history.html", 200),
+    ("changes", "focus-tools/change-map/focus-change-map.html", 600),
     ("graph", "focus-tools/column-graph/focus-column-graph.html", 0),
     ("refarch", "focus-tools/reference-architectures/focus-reference-architectures.html", 0),
     ("lab-export", "focus-tools/export-lab/focus-export-lab.html", 260),

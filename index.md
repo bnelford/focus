@@ -31,6 +31,7 @@ _Interactive tools: maps, diffs, and graphs built from the published specificati
 - [Schema maps](https://beau-finopsorg.github.io/focus-tools/schema-maps/FOCUS_Schema_Maps.html): Every dataset, category, and column for each version on one sheet, with print-ready PDFs.
 - [Spec compare](https://beau-finopsorg.github.io/focus-tools/spec-compare/focus-spec-compare.html): A word-level diff of any section of the specification between two versions.
 - [Column history](https://beau-finopsorg.github.io/focus-tools/column-history/focus-column-history.html): Trace any column from the version that introduced it to today, and see how its definition changed.
+- [Change map](https://beau-finopsorg.github.io/focus-tools/change-map/focus-change-map.html): Pick two versions and see which columns, features, and use cases held and which changed, with the changelog's own words.
 - [Column graph](https://beau-finopsorg.github.io/focus-tools/column-graph/focus-column-graph.html): How columns depend on, require, and derive from one another, as an explorable network.
 - [Reference architectures](https://beau-finopsorg.github.io/focus-tools/reference-architectures/focus-reference-architectures.html): Compose a FOCUS data stack from proven patterns, then check the design holds together.
 
