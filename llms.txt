@@ -6,23 +6,23 @@ Each site below has its own llms.txt. Home pages and every gap analysis have a M
 
 ## Sites
 
-- [Explainers llms.txt](https://beau-finopsorg.github.io/focus-explainers/llms.txt): Plain-language guides to FOCUS 1.0 through 1.5: introductions, role guides, and concept pages.
-- [Tools llms.txt](https://beau-finopsorg.github.io/focus-tools/llms.txt): Schema maps, spec compare, column history, a change map between versions, the column graph, reference architectures, and nine hands-on labs (export, pipeline, anomaly, allocation, unit economics, commitment, forecasting, reconciliation, and semantic layer).
-- [Gap analyses llms.txt](https://beau-finopsorg.github.io/focus-gap-analyses/llms.txt): How data generators' billing exports compare with FOCUS, column by column, with a readiness scorecard. Every report has a Markdown twin.
-- [Ecosystem llms.txt](https://beau-finopsorg.github.io/focus-ecosystem/llms.txt): The FOCUS readiness landscape: who produces, consumes, and supports FOCUS data.
+- [Explainers llms.txt](https://bnelford.github.io/focus-explainers/llms.txt): Plain-language guides to FOCUS 1.0 through 1.5: introductions, role guides, and concept pages.
+- [Tools llms.txt](https://bnelford.github.io/focus-tools/llms.txt): Schema maps, spec compare, column history, a change map between versions, the column graph, reference architectures, and nine hands-on labs (export, pipeline, anomaly, allocation, unit economics, commitment, forecasting, reconciliation, and semantic layer).
+- [Gap analyses llms.txt](https://bnelford.github.io/focus-gap-analyses/llms.txt): How data generators' billing exports compare with FOCUS, column by column, with a readiness scorecard. Every report has a Markdown twin.
+- [Ecosystem llms.txt](https://bnelford.github.io/focus-ecosystem/llms.txt): The FOCUS readiness landscape: who produces, consumes, and supports FOCUS data.
 
 ## Hubs
 
-- [FOCUS 1.5](https://beau-finopsorg.github.io/focus-1-5/): The 1.5 explainers, schema map, 1.4 to 1.5 diff, and dataset changes in one place.
+- [FOCUS 1.5](https://bnelford.github.io/focus/focus-1-5/): The 1.5 explainers, schema map, 1.4 to 1.5 diff, and dataset changes in one place.
 
 ## Home pages
 
-- [Home (Markdown)](https://beau-finopsorg.github.io/index.md): This site's home page as Markdown.
-- [Explainers (Markdown)](https://beau-finopsorg.github.io/focus-explainers/index.md)
-- [Tools (Markdown)](https://beau-finopsorg.github.io/focus-tools/index.md)
-- [Ecosystem (Markdown)](https://beau-finopsorg.github.io/focus-ecosystem/index.md)
+- [Home (Markdown)](https://bnelford.github.io/focus/index.md): This site's home page as Markdown.
+- [Explainers (Markdown)](https://bnelford.github.io/focus-explainers/index.md)
+- [Tools (Markdown)](https://bnelford.github.io/focus-tools/index.md)
+- [Ecosystem (Markdown)](https://bnelford.github.io/focus-ecosystem/index.md)
 
 ## Optional
 
 - [FOCUS specification](https://focus.finops.org): The authoritative, official specification.
-- [Source repositories](https://github.com/beau-finopsorg): HTML sources and issue trackers for every site.
+- [Source repositories](https://github.com/bnelford): HTML sources and issue trackers for every site.

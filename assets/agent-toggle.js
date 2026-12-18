@@ -1,8 +1,8 @@
-// beau-finopsorg.github.io - agent-toggle.js (ported from beaunelford.org; keep the copies in sync)
+// focus - agent-toggle.js (ported from beaunelford.org; keep the copies in sync)
 // "Human | Machine" view toggle. Machine mode hides the page and shows its Markdown twin
 // (/index.md for /, /dir/index.md for /dir/, /page.md for /page.html, or a
 // <link rel="alternate" type="text/markdown">). With no twin, <main> is converted on the fly.
-// Choice persists in localStorage and ?mode=machine. All the beau-finopsorg.github.io sites share
+// Choice persists in localStorage and ?mode=machine. All the FOCUS community sites share
 // one origin, so the choice follows the reader across them. Load from <site root>/assets/; the
 // llms.txt link resolves against this script's own URL, so each project site points at its own.
 // No dependencies.
