@@ -55,6 +55,6 @@ _Nine labs on one synthetic June. They run in your browser with nothing to insta
 - [Gap analyses](https://bnelford.github.io/focus-gap-analyses/) (99 data generators analyzed): How each provider's billing export compares with FOCUS, column by column. See [reports by company](https://bnelford.github.io/focus-gap-analyses/by-company.html) or a [sample report on AWS](https://bnelford.github.io/focus-gap-analyses/analyses/AWS-FOCUS-Gap-Analysis.html).
 - [Ecosystem](https://bnelford.github.io/focus-ecosystem/): Who produces, consumes, and supports FOCUS data. See the [ecosystem landscape](https://bnelford.github.io/focus-ecosystem/focus-landscape.html), the [readiness landscape](https://bnelford.github.io/focus-ecosystem/FOCUS-Readiness-Landscape.html), and the [resource index](https://bnelford.github.io/focus-ecosystem/focus-index.html).
 
-Unofficial community project by Beau Nelford, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. The published specification at [focus.finops.org](https://focus.finops.org) is authoritative.
+Unofficial community project by Beau Nelford. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. The published specification at [focus.finops.org](https://focus.finops.org) is authoritative.
 
 Code, HTML, and JavaScript are licensed under MIT. Written documentation is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Product names and marks belong to their owners.

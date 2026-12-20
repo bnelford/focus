@@ -66,7 +66,7 @@ NOTICE_LEAD = (
     "Not an official FOCUS, FinOps Foundation, or Linux Foundation publication."
 )
 FOOTER_STATEMENT = (
-    "Unofficial community project by Beau Nelford, acting in a personal and community capacity. "
+    "Unofficial community project by Beau Nelford. "
     "Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. The published "
     f'specification at <a href="{SPEC_URL}">focus.finops.org</a> is authoritative.'
 )
