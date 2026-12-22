@@ -52,11 +52,15 @@ SECTIONS = (
 )
 SECTION_LABEL = {key: label for key, label, _ in SECTIONS}
 
-WORDMARK_SVG = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/>'
-    '<rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/>'
-    '<rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/>'
-    '<rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>'
+# Left slot of the global bar: Nelford Consulting. The logo is a black monogram on
+# white, so it sits on a small white tile, like .brand-mark on nelfordconsulting.com.
+# Absolute URL so it resolves at every depth on all five sites; inline style so
+# bf.css stays as shipped. focus-gap-analyses/scripts/build_pages.py repeats this.
+BRAND_URL = "https://nelfordconsulting.com"
+WORDMARK_IMG = (
+    f'<img src="{ROOT_URL}assets/nelford-consulting-logo.png" alt="" width="22" height="22"'
+    ' style="display:block;flex:none;width:22px;height:22px;padding:2px;box-sizing:border-box;'
+    'border-radius:5px;background:#fff;object-fit:contain">'
 )
 
 # Closing sentence for a page that has no notice yet; notice_fix adapts it per site.
@@ -194,9 +198,8 @@ def render_nav(section: str | None, base: str, items=(), current: str | None = N
         # Always compact (full width), so the bars line up across all five sites.
         '<header class="bf-nav bf-nav--suite bf-nav--compact">',
         '  <nav class="bf-wrap bf-nav__in" aria-label="FOCUS community sites">',
-        f'    <a class="bf-wordmark" href="{ROOT_URL}">{WORDMARK_SVG}'
-        ' <span class="bf-wordmark__name">FOCUS<span class="bf-wordmark__more"> community</span></span>'
-        ' <span>unofficial</span></a>',
+        f'    <a class="bf-wordmark" href="{BRAND_URL}">{WORDMARK_IMG}'
+        ' <span class="bf-wordmark__name">Nelford Consulting</span></a>',
         '    <ul class="bf-nav__links">' + "".join(links) + "</ul>",
         "  </nav>",
         "</header>",
