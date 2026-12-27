@@ -146,6 +146,7 @@ SITES = (
         "url": SITE_BASE + "focus-ecosystem/",
         "items": (
             ("index", "Resource index", "focus-index.html", True),
+            ("columns", "Column search", "focus-columns.html", True),
             ("landscape", "Ecosystem landscape", "focus-landscape.html", True),
             ("readiness", "Readiness landscape", "FOCUS-Readiness-Landscape.html", True),
         ),
